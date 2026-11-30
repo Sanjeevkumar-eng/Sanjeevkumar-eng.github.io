@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Sanjeevkumar A - Data Analyst portfolio: SQL, Python, Power BI case studies on fraud detection, e-commerce sales analytics and customer churn.">
+<meta property="og:title" content="Sanjeevkumar A | Data Analyst">
+<meta property="og:description" content="Case studies in SQL, Python and Power BI. Chennai, immediate joiner.">
+<meta property="og:image" content="img/profile.jpg">
+<link rel="icon" href="img/profile.jpg">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Sanjeevkumar A Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: analyst's query console — a SQL "shortlist" hero, then the work read as case files with a step-through interview mode */
+:root{
+  --bg:#F3F5FB; --surface:#FFFFFF; --ink:#10142A; --muted:#596084; --line:#DCE1EF;
+  --accent:#2A43EE; --accent-soft:#E3E7FF; --mark:#FFD23F; --mark-hl:#FFD23F; --on-accent:#FFFFFF;
+  --code-bg:#10142A; --code-ink:#E6E9F7; --code-dim:#7F88B0; --code-kw:#8FA0FF; --code-str:#FFD23F; --code-fn:#6EE7B7;
+  --display:"Bricolage Grotesque","Space Grotesk",system-ui,sans-serif;
+  --body:"Instrument Sans","Inter",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --step--1:clamp(.8rem,.78rem + .1vw,.86rem); --step-0:clamp(1rem,.96rem + .2vw,1.08rem);
+  --step-1:clamp(1.2rem,1.1rem + .5vw,1.45rem); --step-2:clamp(1.6rem,1.3rem + 1.4vw,2.4rem);
+  --step-3:clamp(2.6rem,1.8rem + 4vw,5.4rem);
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0B0E1B; --surface:#141933; --ink:#E8EBF8; --muted:#9AA2C4; --line:#252C4A;
+  --accent:#8C9CFF; --accent-soft:#1D2452; --mark-hl:rgba(255,210,63,.32); --on-accent:#0B0E1B;
+  --code-bg:#060813; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0B0E1B; --surface:#141933; --ink:#E8EBF8; --muted:#9AA2C4; --line:#252C4A;
+  --accent:#8C9CFF; --accent-soft:#1D2452; --mark-hl:rgba(255,210,63,.32); --on-accent:#0B0E1B;
+  --code-bg:#060813; color-scheme:dark;}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+main, section.block{scroll-margin-top:70px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:var(--step-0);line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.05;text-wrap:balance;margin:0;letter-spacing:-.02em}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.label{font-family:var(--mono);font-size:var(--step--1);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hl{background:linear-gradient(transparent 58%,var(--mark-hl) 58%);padding:0 .1em}
+
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding-block:12px}
+.brand{font-family:var(--display);font-weight:800;font-size:1.15rem;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--ink);color:var(--bg);font-style:normal;font-size:.9rem}
+nav.links{display:flex;gap:4px;margin-left:auto}
+nav.links a{text-decoration:none;font-size:.92rem;color:var(--muted);padding:6px 10px;border-radius:8px}
+nav.links a:hover{color:var(--ink);background:var(--accent-soft)}
+.btn{font:600 .92rem/1 var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 14px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{filter:brightness(1.08)}
+.icon-btn{width:40px;justify-content:center;padding:10px 0}
+.top-actions{display:flex;gap:8px}
+@media (max-width:860px){nav.links{display:none}.top-actions{margin-left:auto}}
+@media (max-width:420px){#interviewBtn span{display:none}}
+@media (max-width:1100px){.hide-sm{display:none}}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-block:72px 56px}
+.hero-copy{display:flex;flex-direction:column;gap:22px;min-width:0}
+.status{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:var(--step--1);color:var(--muted);flex-wrap:wrap}
+.hello{display:flex;align-items:center;gap:18px}
+.avatar{width:112px;height:auto;aspect-ratio:560/644;object-fit:cover;border-radius:22px;border:3px solid var(--surface);box-shadow:0 0 0 2px var(--accent),0 18px 30px -18px rgba(16,20,42,.6);transform:rotate(-2deg);flex:none}
+.status br{display:block}
+.dot{width:9px;height:9px;border-radius:50%;background:#10B981;box-shadow:0 0 0 4px color-mix(in srgb,#10B981 25%,transparent);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,#10B981 0%,transparent)}}
+[hidden]{display:none!important}
+.hero h1{font-size:clamp(2.4rem,1.4rem + 3.6vw,4.6rem);font-weight:800}
+.hero h1 span{display:block;color:var(--accent)}
+.lede{font-size:var(--step-1);color:var(--muted);max-width:34ch;line-height:1.45}
+.lede b{color:var(--ink);font-weight:600}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+
+.console{background:var(--code-bg);color:var(--code-ink);border-radius:18px;font-family:var(--mono);font-size:.86rem;box-shadow:0 30px 60px -30px rgba(16,20,42,.55);overflow:hidden;min-width:0;transform:rotate(1.2deg)}
+.console-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.08);color:var(--code-dim);font-size:.78rem}
+.console-bar b{width:10px;height:10px;border-radius:50%;background:#3A4166}
+.console-bar b:first-child{background:#FF6B6B}.console-bar b:nth-child(2){background:#FFD23F}.console-bar b:nth-child(3){background:#34D399}
+.console-bar span{margin-left:8px}
+.console pre{margin:0;padding:18px 18px 8px;white-space:pre;overflow-x:auto;line-height:1.7}
+.k{color:var(--code-kw);font-weight:500}.s{color:var(--code-str)}.c{color:var(--code-dim)}.f{color:var(--code-fn)}
+.caret{display:inline-block;width:8px;height:1.1em;background:var(--code-ink);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.result{padding:6px 18px 18px;overflow-x:auto}
+.result table{border-collapse:collapse;width:100%;font-size:.8rem;min-width:380px}
+.result th{text-align:left;color:var(--code-dim);font-weight:400;padding:6px 10px;border-bottom:1px dashed rgba(255,255,255,.15)}
+.result td{padding:8px 10px;color:#fff}
+.result tr.row td{background:rgba(255,210,63,.12)}
+.result .meta{color:var(--code-fn);font-size:.76rem;padding-top:10px}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;padding-block:48px 40px}.console{transform:none}}
+
+/* stats */
+.stats{border-block:1px solid var(--line);background:var(--surface)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:24px 20px;display:flex;flex-direction:column;gap:4px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat strong{font-family:var(--display);font-size:var(--step-2);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stat span{color:var(--muted);font-size:.9rem}
+@media (max-width:720px){.stats .wrap{grid-template-columns:repeat(2,1fr)}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* sections */
+section.block .wrap{padding-block:88px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.sec-head h2{font-size:var(--step-2);font-weight:700;max-width:22ch}
+.sec-head p{color:var(--muted);max-width:46ch}
+.sec-head .label{display:block;margin-bottom:10px}
+
+/* toolkit */
+.tool-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:14px}
+.tool h3{font-size:1.15rem;font-weight:700}
+.tool p{color:var(--muted);font-size:.92rem;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--mono);font-size:.76rem;padding:5px 9px;border-radius:7px;background:var(--accent-soft);color:var(--ink);border:1px solid transparent;white-space:nowrap}
+@media (max-width:980px){.tool-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.tool-grid{grid-template-columns:1fr}}
+
+/* journey */
+.journey{display:grid;grid-template-columns:repeat(4,1fr);position:relative;gap:0}
+.journey::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:var(--line)}
+.stop{position:relative;padding:44px 20px 0 0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.stop::before{content:"";position:absolute;top:7px;left:0;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.stop.now::before{background:var(--accent)}
+.stop .when{font-family:var(--mono);font-size:var(--step--1);color:var(--accent);font-weight:500}
+.stop h3{font-size:1.12rem;font-weight:700}
+.stop .org{font-weight:600;font-size:.94rem}
+.stop p{color:var(--muted);font-size:.92rem;line-height:1.5}
+@media (max-width:820px){
+  .journey{grid-template-columns:1fr;gap:28px;padding-left:34px}
+  .journey::before{left:8px;right:auto;top:0;bottom:0;width:2px;height:auto}
+  .stop{padding:0}.stop::before{left:-34px;top:2px}}
+
+/* case studies */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{font:600 .95rem/1.2 var(--body);text-align:left;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;display:flex;gap:10px;align-items:center}
+.tab em{font-style:normal;font-family:var(--mono);font-size:.76rem;opacity:.7}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3.5vw,44px)}
+.case-top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:start;padding-bottom:26px;border-bottom:1px solid var(--line);margin-bottom:30px}
+.case-top h3{font-size:var(--step-2);font-weight:700;max-width:20ch}
+.case-top .meta{display:flex;flex-direction:column;gap:6px;align-items:flex-end;text-align:right}
+.case-top .tag{font-family:var(--mono);font-size:.78rem;background:var(--mark);color:#10142A;padding:4px 10px;border-radius:6px;font-weight:500}
+.case-body{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px)}
+.case-col{display:flex;flex-direction:column;gap:26px;min-width:0}
+.field h4{font-family:var(--mono);font-size:var(--step--1);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 8px;font-weight:500}
+.field p{max-width:60ch}
+ol.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start}
+ol.steps li::before{content:counter(s);font-family:var(--mono);font-size:.8rem;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-weight:500}
+.viz{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.viz .cap{font-size:.82rem;color:var(--muted)}
+.viz svg{width:100%;height:auto;display:block}
+.viz svg text{font-family:var(--mono);fill:var(--muted);font-size:12px}
+.viz svg .val{fill:var(--ink);font-weight:500;font-size:13px}
+.flow{display:flex;flex-direction:column;gap:0}
+.flow-node{display:flex;align-items:center;gap:14px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.flow-node b{font-family:var(--mono);font-size:.74rem;color:var(--accent);min-width:58px;font-weight:500}
+.flow-node span{font-size:.94rem}
+.flow-arrow{height:18px;margin-left:42px;border-left:2px dashed var(--line)}
+.flow-split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ask{font-family:var(--mono);font-size:.82rem;border-radius:12px;padding:12px 14px;background:var(--code-bg);color:var(--code-ink)}
+.ask .c{display:block;margin-bottom:4px}
+details.talk{border:1px dashed var(--accent);border-radius:14px;padding:4px 18px;background:color-mix(in srgb,var(--accent-soft) 50%,transparent)}
+details.talk summary{cursor:pointer;font-weight:600;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details.talk summary::-webkit-details-marker{display:none}
+details.talk summary::after{content:"+";font-family:var(--mono);color:var(--accent)}
+details.talk[open] summary::after{content:"–"}
+details.talk ul{margin:0 0 16px;padding-left:18px;display:flex;flex-direction:column;gap:8px;color:var(--ink)}
+.stack{display:flex;flex-direction:column;gap:10px}
+@media (max-width:880px){.case-body{grid-template-columns:1fr}.case-top .meta{align-items:flex-start;text-align:left}}
+@media (max-width:460px){.flow-split{grid-template-columns:1fr}}
+
+
+.case-top .meta .btn{margin-top:6px}
+.gallery{margin-top:34px;padding-top:26px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.shot{all:unset;cursor:zoom-in;display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--bg)}
+.shot:hover{border-color:var(--accent)}
+.shot:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.shot img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:7px;background:#fff}
+.shot span{font-size:.82rem;color:var(--muted);padding:0 4px 2px}
+.foot-row{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+@media (max-width:880px){.foot-row{grid-template-columns:1fr}}
+.drivers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.drivers div{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.drivers strong{font-family:var(--display);font-size:1.5rem;color:var(--accent);font-variant-numeric:tabular-nums}
+.drivers span{font-size:.84rem;color:var(--muted);line-height:1.4}
+@media (max-width:520px){.drivers{grid-template-columns:1fr}}
+.segs{display:grid;grid-template-columns:1fr 1.5fr 2.4fr;gap:4px;min-height:96px}
+.seg{border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:2px;min-width:0;color:#10142A}
+.seg strong{font-family:var(--display);font-size:1.25rem;font-variant-numeric:tabular-nums}
+.seg span{font-size:.8rem;font-weight:600}
+.seg em{font-style:normal;font-size:.72rem;opacity:.75}
+.seg.crit{background:#FF8A8A}.seg.high{background:var(--mark)}.seg.low{background:#9BE7C4}
+@media (max-width:560px){.segs{grid-template-columns:1fr}}
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(6,8,19,.88);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));cursor:zoom-out}
+.lightbox img{max-width:100%;max-height:100%;border-radius:10px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.lightbox button{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));width:42px;height:42px;border-radius:50%;border:0;background:var(--mark);color:#10142A;font-weight:700;font-size:1rem;cursor:pointer}
+
+/* certs + edu */
+.duo{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+.certs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cert{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:6px}
+.cert .label{font-size:.72rem}
+.cert strong{font-family:var(--display);font-size:1.08rem;font-weight:700;line-height:1.2}
+.edu{background:var(--ink);color:var(--bg);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px;justify-content:space-between}
+.edu .label{color:inherit;opacity:.65}
+.edu h3{font-size:1.6rem;font-weight:700}
+.edu p{opacity:.8}
+.gpa{display:flex;align-items:baseline;gap:8px;font-family:var(--display)}
+.gpa strong{font-size:3.4rem;font-weight:800;color:var(--mark);line-height:1;font-variant-numeric:tabular-nums}
+@media (max-width:880px){.duo{grid-template-columns:1fr}}
+@media (max-width:520px){.certs{grid-template-columns:1fr}}
+
+/* contact */
+.contact-card{background:var(--accent);color:var(--on-accent);border-radius:26px;padding:clamp(28px,5vw,60px);display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
+.contact-card h2{font-size:var(--step-2);font-weight:800}
+.contact-card p{opacity:.85;margin-top:14px;max-width:40ch}
+.c-list{display:flex;flex-direction:column;gap:10px}
+.c-row{display:flex;align-items:center;gap:12px;background:color-mix(in srgb,var(--on-accent) 12%,transparent);border-radius:12px;padding:12px 14px;min-width:0}
+.c-row .label{color:inherit;opacity:.75;min-width:72px;font-size:.72rem}
+.c-row span.v{font-weight:600;flex:1;min-width:0;overflow-wrap:anywhere;user-select:all}
+.c-row a.v{font-weight:600;flex:1;min-width:0;overflow-wrap:anywhere}
+.copy{font:600 .78rem/1 var(--body);border:0;border-radius:8px;padding:8px 10px;background:var(--on-accent);color:var(--accent);cursor:pointer}
+@media (max-width:820px){.contact-card{grid-template-columns:1fr}}
+footer .wrap{padding-block:40px 120px;color:var(--muted);font-size:.86rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* interview mode */
+.hud{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--ink);color:var(--bg);border-radius:999px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 20px 40px -16px rgba(0,0,0,.5);max-width:calc(100% - 32px)}
+.hud .where{font-size:.86rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.hud .count{font-family:var(--mono);font-size:.78rem;opacity:.6}
+.hud button{width:38px;height:38px;border-radius:50%;border:0;background:color-mix(in srgb,var(--bg) 16%,transparent);color:inherit;font-size:1rem;cursor:pointer}
+.hud button.x{background:var(--mark);color:#10142A;font-weight:700}
+.hud .keys{font-family:var(--mono);font-size:.72rem;opacity:.55;white-space:nowrap}
+@media (max-width:560px){.hud .keys{display:none}}
+body.interview{font-size:calc(var(--step-0) * 1.08)}
+body.interview #interviewBtn{background:var(--mark);border-color:var(--mark);color:#10142A}
+.focus-ring{animation:flash 1.2s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 0 var(--mark)}30%{box-shadow:0 0 0 6px var(--mark)}100%{box-shadow:0 0 0 0 transparent}}
+</style>
+</head>
+<body>
+
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><i>SA</i>Sanjeevkumar A</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#toolkit">Toolkit</a><a href="#journey">Experience</a><a href="#work">Case studies</a><a href="#certs">Credentials</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn icon-btn hide-sm" href="https://github.com/Sanjeevkumar-eng" target="_blank" rel="noopener" aria-label="GitHub profile" title="GitHub">GH</a>
+      <a class="btn icon-btn hide-sm" href="https://www.linkedin.com/in/sanjeevkumar-arumugamr/" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn">in</a>
+      <button class="btn icon-btn" id="themeBtn" type="button" aria-label="Switch light or dark theme" title="Switch theme">◐</button>
+      <button class="btn" id="interviewBtn" type="button" aria-pressed="false">▶ <span>Interview mode</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" data-stop="Introduction">
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="hello">
+          <img class="avatar" src="img/profile.jpg" alt="Portrait of Sanjeevkumar A" width="560" height="644">
+          <div class="status"><i class="dot"></i>Open to Data Analyst roles<br>Chennai · Immediate joiner</div>
+        </div>
+        <h1>Sanjeevkumar A <span>Data Analyst.</span></h1>
+        <p class="lede">I take raw, messy data and turn it into <b>clear answers a team can act on</b>, using SQL, Python and Power BI.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#work">View case studies →</a>
+          <button class="btn" type="button" id="heroInterview">▶ Walk me through it</button>
+          <a class="btn" href="Sanjeevkumar_A_Resume.pdf" target="_blank" rel="noopener">Resume (PDF) ↗</a>
+        </div>
+      </div>
+      <div class="console" aria-label="SQL query that returns Sanjeevkumar's profile">
+        <div class="console-bar"><b></b><b></b><b></b><span>hiring_team.sql</span></div>
+<pre><span class="c">-- find a fresher who can start now</span>
+<span class="k">SELECT</span> name, role, city, joining
+<span class="k">FROM</span>   candidates
+<span class="k">WHERE</span>  stack <span class="k">LIKE</span> <span class="s">'%SQL%Python%Power BI%'</span>
+  <span class="k">AND</span>  joining = <span class="s">'immediate'</span>;<span class="caret"></span></pre>
+        <div class="result">
+          <table>
+            <thead><tr><th>name</th><th>role</th><th>city</th><th>joining</th></tr></thead>
+            <tbody><tr class="row"><td>Sanjeevkumar A</td><td>Data Analyst</td><td>Chennai</td><td>immediate</td></tr></tbody>
+          </table>
+          <div class="meta">✓ 1 row returned · best match</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="wrap">
+      <div class="stat"><strong>75,000+</strong><span>card transactions analysed for fraud</span></div>
+      <div class="stat"><strong>7,043</strong><span>telecom customers in churn study</span></div>
+      <div class="stat"><strong>100,000+</strong><span>e-commerce records cleaned and modelled</span></div>
+      <div class="stat"><strong>4</strong><span>certifications in Excel, SQL, Power BI, Python</span></div>
+    </div>
+  </div>
+
+  <section class="block" id="toolkit" data-stop="Toolkit">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="label">Toolkit</span><h2>The full analysis loop, from query to dashboard</h2></div>
+        <p>Grouped by the stage of work each tool is used for, so it maps to how a real analysis gets done.</p>
+      </div>
+      <div class="tool-grid">
+        <div class="tool"><h3>Query &amp; store</h3><p>Pull, join and aggregate data where it lives.</p>
+          <div class="chips"><span class="chip">SQL</span><span class="chip">MySQL</span><span class="chip">Snowflake</span><span class="chip">MongoDB</span></div></div>
+        <div class="tool"><h3>Clean &amp; analyse</h3><p>Fix gaps, shape tables and find the patterns.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Jupyter</span><span class="chip">Excel</span><span class="chip">PivotTables</span><span class="chip">XLOOKUP</span></div></div>
+        <div class="tool"><h3>Visualise &amp; report</h3><p>Show the answer so a manager gets it in seconds.</p>
+          <div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Power Query</span><span class="chip">Tableau</span><span class="chip">Matplotlib</span><span class="chip">Seaborn</span><span class="chip">Plotly</span></div></div>
+        <div class="tool"><h3>Build &amp; ship</h3><p>Turn analysis into apps people can use.</p>
+          <div class="chips"><span class="chip">Streamlit</span><span class="chip">Gemini API</span><span class="chip">OpenAI API</span><span class="chip">Git / GitHub</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Bootstrap</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="journey" data-stop="Experience">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="label">Experience</span><h2>How I got here</h2></div>
+        <p>An internship on real transaction data, then two self-driven projects that each added a new skill.</p>
+      </div>
+      <div class="journey">
+        <div class="stop"><span class="when">Jun – Sep 2024</span><h3>Junior Data Analyst Intern</h3><span class="org">K.V. Data Systems, Kanniyakumari</span><p>Fraud detection analysis on 75,000+ credit card transactions.</p></div>
+        <div class="stop"><span class="when">Jan – May 2025</span><h3>AI E-Commerce Sales Dashboard</h3><span class="org">Project</span><p>100,000+ orders in MySQL, a six-view Power BI dashboard and an AI assistant that answers in plain English.</p></div>
+        <div class="stop"><span class="when">Jun – Nov 2025</span><h3>Customer Churn &amp; Retention</h3><span class="org">Project</span><p>Who leaves, why, and where retention spend should go, across 7,043 customers.</p></div>
+        <div class="stop now"><span class="when">2026</span><h3>B.E. Computer Science</h3><span class="org">SRM Valliammai Engineering College</span><p>Graduated with CGPA 7.50. Ready to join immediately.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="work" data-stop="Case studies">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="label">Case studies</span><h2>Problem, data, method, result</h2></div>
+        <p>Each project is laid out the way I would explain it in a review meeting. Open the talking points for the questions I usually cover.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Projects">
+        <button class="tab" role="tab" id="tab-0" aria-controls="case-0" aria-selected="true" type="button"><em>INTERNSHIP</em>Fraud Detection</button>
+        <button class="tab" role="tab" id="tab-1" aria-controls="case-1" aria-selected="false" type="button"><em>PROJECT</em>AI Sales Dashboard</button>
+        <button class="tab" role="tab" id="tab-2" aria-controls="case-2" aria-selected="false" type="button"><em>PROJECT</em>Churn &amp; Retention</button>
+      </div>
+
+      <!-- Case 0 -->
+      <article class="case" role="tabpanel" id="case-0" aria-labelledby="tab-0">
+        <div class="case-top">
+          <h3>Credit card fraud detection</h3>
+          <div class="meta"><span class="tag">K.V. Data Systems</span><span class="label">Jun – Sep 2024 · Internship · Kanniyakumari</span></div>
+        </div>
+        <div class="case-body">
+          <div class="case-col">
+            <div class="field"><h4>The problem</h4><p>Fraudulent transactions are rare and hidden among thousands of normal ones. The team needed a way to surface the suspicious ones so reviewers check the right cases first.</p></div>
+            <div class="field"><h4>The data</h4><p><span class="hl">75,000+ credit card transactions</span> with amounts, timestamps and transaction details.</p></div>
+            <div class="field"><h4>What I did</h4>
+              <ol class="steps">
+                <li><span>Collected, cleaned and transformed the transaction records with SQL and Python (Pandas), checking data integrity and quality.</span></li>
+                <li><span>Queried the large transaction set in SQL to extract insights and identify suspicious patterns.</span></li>
+                <li><span>Ran exploratory and trend analysis to surface patterns linked to fraudulent activity.</span></li>
+                <li><span>Prepared reports and presented the findings to the team as clear business insights.</span></li>
+              </ol></div>
+          </div>
+          <div class="case-col">
+            <div class="viz">
+              <span class="label">Pipeline</span>
+              <div class="flow">
+                <div class="flow-node"><b>INGEST</b><span>75,000+ raw transactions</span></div><div class="flow-arrow"></div>
+                <div class="flow-node"><b>CLEAN</b><span>Dedupe, fix types, handle nulls</span></div><div class="flow-arrow"></div>
+                <div class="flow-node"><b>EXPLORE</b><span>Amount and time-of-day patterns</span></div><div class="flow-arrow"></div>
+                <div class="flow-node"><b>FLAG</b><span>Outliers and suspicious patterns</span></div><div class="flow-arrow"></div>
+                <div class="flow-node"><b>REPORT</b><span>Charts for the review team</span></div>
+              </div>
+            </div>
+            <div class="stack"><span class="label">Stack</span><div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">SQL</span><span class="chip">Matplotlib</span><span class="chip">Seaborn</span></div></div>
+            <details class="talk"><summary>Interview talking points</summary>
+              <ul>
+                <li>Why plain accuracy misleads when fraud is rare, and why precision and recall matter more.</li>
+                <li>How I checked data quality before running any analysis.</li>
+                <li>The pattern that stood out most, and what I would check next with more time.</li>
+              </ul></details>
+          </div>
+        </div>
+      </article>
+
+      <!-- Case 1 -->
+      <article class="case" role="tabpanel" id="case-1" aria-labelledby="tab-1" hidden>
+        <div class="case-top">
+          <h3>AI-powered e-commerce sales analytics</h3>
+          <div class="meta"><span class="tag">Personal project</span><span class="label">Jan – May 2025</span>
+            <a class="btn" href="https://github.com/Sanjeevkumar-eng/ecommerce-ai-analytics" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+        </div>
+        <div class="case-body">
+          <div class="case-col">
+            <div class="field"><h4>The problem</h4><p>Business users wanted answers on revenue, customers and late deliveries, but the data lived in raw tables. Non-technical people could not get answers without writing SQL.</p></div>
+            <div class="field"><h4>The data</h4><p><span class="hl">100,000+ e-commerce transaction records</span> from a Brazilian online marketplace, cleaned and loaded into MySQL.</p></div>
+            <div class="field"><h4>What I did</h4>
+              <ol class="steps">
+                <li><span>Collected, cleaned and transformed the records with SQL and Python (Pandas), then loaded them into MySQL.</span></li>
+                <li><span>Wrote predefined SQL business queries for revenue by state and category, late delivery rate and more.</span></li>
+                <li><span>Built a <span class="hl">Power BI dashboard</span> with Power Query and DAX: executive sales, customers, revenue and orders, delivery performance, late deliveries and state-level views.</span></li>
+                <li><span>Built a Streamlit AI assistant. Python picks the right SQL query, MySQL returns the data, and only that result goes to the <span class="hl">Gemini API</span>, which replies with an answer, an insight and a recommendation.</span></li>
+                <li><span>Instructed the model to use only the data it receives so it never invents numbers.</span></li>
+              </ol></div>
+          </div>
+          <div class="case-col">
+            <div class="viz">
+              <span class="label">Example query: top states by revenue</span>
+              <svg viewBox="0 0 420 150" role="img" aria-label="Revenue by state: SP 7,726,078, RJ 2,795,616, MG 2,351,221">
+                <!-- scale: 0–8M maps to x 50–390 (42.5px per million) -->
+                <g stroke="var(--line)" stroke-dasharray="3 4">
+                  <line x1="50" y1="10" x2="50" y2="125"/><line x1="135" y1="10" x2="135" y2="125"/><line x1="220" y1="10" x2="220" y2="125"/><line x1="305" y1="10" x2="305" y2="125"/><line x1="390" y1="10" x2="390" y2="125"/>
+                </g>
+                <text x="42" y="35" text-anchor="end">SP</text><text x="42" y="72" text-anchor="end">RJ</text><text x="42" y="109" text-anchor="end">MG</text>
+                <rect x="50" y="17" width="328.4" height="26" rx="5" fill="var(--accent)"/>
+                <rect x="50" y="54" width="118.8" height="26" rx="5" fill="var(--muted)" opacity=".55"/>
+                <rect x="50" y="91" width="99.9" height="26" rx="5" fill="var(--muted)" opacity=".55"/>
+                <text class="val" x="290" y="35" style="fill:var(--on-accent)">7.73M</text>
+                <text class="val" x="176" y="72">2.80M</text>
+                <text class="val" x="157" y="109">2.35M</text>
+                <text x="50" y="142" text-anchor="middle">0</text><text x="135" y="142" text-anchor="middle">2M</text><text x="220" y="142" text-anchor="middle">4M</text><text x="305" y="142" text-anchor="middle">6M</text><text x="390" y="142" text-anchor="middle">8M</text>
+              </svg>
+              <span class="cap">São Paulo alone brings in more revenue than the next two states combined. This is one of the predefined SQL queries the assistant can run.</span>
+            </div>
+            <div class="viz">
+              <span class="label">How the AI assistant works</span>
+              <div class="flow">
+                <div class="flow-node"><b>ASK</b><span>"Which states have the highest late delivery rate?"</span></div><div class="flow-arrow"></div>
+                <div class="flow-node"><b>PYTHON</b><span>Picks the matching predefined SQL query</span></div><div class="flow-arrow"></div>
+                <div class="flow-node"><b>MYSQL</b><span>Returns only the result rows</span></div><div class="flow-arrow"></div>
+                <div class="flow-node"><b>GEMINI</b><span>Answer + insight + recommendation</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="gallery">
+          <span class="label">Screenshots · click to enlarge</span>
+          <div class="shots">
+            <button type="button" class="shot" data-full="img/ecom-overview.png"><img src="img/ecom-overview.png" alt="Power BI executive sales overview" loading="lazy"><span>Power BI · Sales overview</span></button>
+            <button type="button" class="shot" data-full="img/ecom-customers.png"><img src="img/ecom-customers.png" alt="Power BI customer analysis" loading="lazy"><span>Power BI · Customers</span></button>
+            <button type="button" class="shot" data-full="img/ecom-delivery.png"><img src="img/ecom-delivery.png" alt="Power BI delivery analysis" loading="lazy"><span>Power BI · Delivery</span></button>
+            <button type="button" class="shot" data-full="img/ecom-ai-1.png"><img src="img/ecom-ai-1.png" alt="Streamlit AI assistant answer" loading="lazy"><span>AI assistant · Answer</span></button>
+            <button type="button" class="shot" data-full="img/ecom-ai-2.png"><img src="img/ecom-ai-2.png" alt="Streamlit AI assistant business insight" loading="lazy"><span>AI assistant · Insight</span></button>
+          </div>
+        </div>
+        <div class="foot-row">
+          <div class="stack"><span class="label">Stack</span><div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">MySQL</span><span class="chip">SQL</span><span class="chip">Power BI</span><span class="chip">Power Query</span><span class="chip">DAX</span><span class="chip">Streamlit</span><span class="chip">Gemini API</span><span class="chip">Git</span></div></div>
+          <details class="talk"><summary>Interview talking points</summary>
+            <ul>
+              <li>Why the assistant runs predefined SQL instead of letting the AI write queries freely.</li>
+              <li>Why only the result rows go to the model, and how that keeps answers accurate.</li>
+              <li>Which KPIs I put on the executive page and why late delivery got its own view.</li>
+            </ul></details>
+        </div>
+      </article>
+
+      <!-- Case 2 -->
+      <article class="case" role="tabpanel" id="case-2" aria-labelledby="tab-2" hidden>
+        <div class="case-top">
+          <h3>Customer churn &amp; retention analytics</h3>
+          <div class="meta"><span class="tag">Personal project</span><span class="label">Jun – Nov 2025</span>
+            <a class="btn" href="https://github.com/Sanjeevkumar-eng/Customer-Churn-Retention-Analysis" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+        </div>
+        <div class="case-body">
+          <div class="case-col">
+            <div class="field"><h4>The problem</h4><p>Keeping a customer costs less than winning a new one. A telecom business needs to know why customers leave and who is likely to leave next, so retention offers reach the right people.</p></div>
+            <div class="field"><h4>The data</h4><p>Telco dataset of <span class="hl">7,043 customers and 21+ attributes</span>: contract, tenure, monthly charges, services and payment method. Overall churn is <b>26.5%</b>.</p></div>
+            <div class="field"><h4>What I did</h4>
+              <ol class="steps">
+                <li><span>Cleaned the data in Python (Pandas) with duplicate checks and missing-value handling, added tenure and charge groups, and exported a clean dataset.</span></li>
+                <li><span>Ran EDA on churn distribution and churn rate by monthly charges, contract, tenure and payment method.</span></li>
+                <li><span>Built a <span class="hl">SQL risk score</span> from 0 to 6 using joins, filters and aggregations, then checked it against actual churn.</span></li>
+                <li><span>Built a Power BI dashboard with Power Query and DAX: executive overview, churn drivers and risk segmentation.</span></li>
+              </ol></div>
+            <div class="field"><h4>What the data showed</h4>
+              <div class="drivers">
+                <div><strong>42.7%</strong><span>churn on month-to-month contracts, vs 2.8% on two-year</span></div>
+                <div><strong>45.3%</strong><span>churn among electronic-check payers</span></div>
+                <div><strong>41.9%</strong><span>churn among fiber-optic customers</span></div>
+              </div></div>
+          </div>
+          <div class="case-col">
+            <div class="viz">
+              <span class="label">Risk score validation · churn rate by score</span>
+              <svg viewBox="0 0 420 235" role="img" aria-label="Churn rate rises with risk score: 2.5% at score 0, 5.8% at 1, 16.6% at 2, 29.9% at 3, 49.3% at 4, 63.3% at 5, 80.9% at 6">
+                <!-- scale: 0–100% maps to y 200–30 (1.7px per %) -->
+                <g stroke="var(--line)" stroke-dasharray="3 4">
+                  <line x1="40" y1="200" x2="412" y2="200" stroke-dasharray="0"/><line x1="40" y1="115" x2="412" y2="115"/><line x1="40" y1="30" x2="412" y2="30"/>
+                </g>
+                <text x="32" y="204" text-anchor="end">0%</text><text x="32" y="119" text-anchor="end">50%</text><text x="32" y="34" text-anchor="end">100%</text>
+                <g>
+                  <rect x="48"  y="195.7" width="40" height="4.3"   rx="4" fill="var(--muted)" opacity=".5"/>
+                  <rect x="100" y="190.2" width="40" height="9.8"   rx="4" fill="var(--muted)" opacity=".5"/>
+                  <rect x="152" y="171.8" width="40" height="28.2"  rx="4" fill="var(--muted)" opacity=".5"/>
+                  <rect x="204" y="149.2" width="40" height="50.8"  rx="4" fill="var(--muted)" opacity=".5"/>
+                  <rect x="256" y="116.1" width="40" height="83.9"  rx="4" fill="var(--accent)" opacity=".7"/>
+                  <rect x="308" y="92.4"  width="40" height="107.6" rx="4" fill="var(--accent)" opacity=".85"/>
+                  <rect x="360" y="62.4"  width="40" height="137.6" rx="4" fill="var(--accent)"/>
+                </g>
+                <g text-anchor="middle">
+                  <text class="val" x="68" y="189">2.5</text><text class="val" x="120" y="184">5.8</text><text class="val" x="172" y="165">16.6</text><text class="val" x="224" y="143">29.9</text><text class="val" x="276" y="110">49.3</text><text class="val" x="328" y="86">63.3</text><text class="val" x="380" y="56">80.9</text>
+                  <text x="68" y="218">0</text><text x="120" y="218">1</text><text x="172" y="218">2</text><text x="224" y="218">3</text><text x="276" y="218">4</text><text x="328" y="218">5</text><text x="380" y="218">6</text>
+                  <text x="226" y="233">risk score</text>
+                </g>
+              </svg>
+              <span class="cap">Churn climbs steadily with the score, from 2.5% at 0 to 80.9% at 6, which shows the score separates low-risk from high-risk customers.</span>
+            </div>
+            <div class="viz">
+              <span class="label">Active customers by risk segment</span>
+              <div class="segs">
+                <div class="seg crit"><strong>324</strong><span>Critical</span><em>avg 88.87 monthly charge</em></div>
+                <div class="seg high"><strong>1,463</strong><span>High</span><em>avg 78.55 monthly charge</em></div>
+                <div class="seg low"><strong>3,387</strong><span>Low / moderate</span><em>avg 51.16 monthly charge</em></div>
+              </div>
+              <span class="cap">High-risk customers also pay the most each month, so they are the revenue most worth protecting.</span>
+            </div>
+          </div>
+        </div>
+        <div class="gallery">
+          <span class="label">Power BI dashboard · click to enlarge</span>
+          <div class="shots">
+            <button type="button" class="shot" data-full="img/churn-overview.jpg"><img src="img/churn-overview.jpg" alt="Power BI churn executive overview" loading="lazy"><span>Executive overview</span></button>
+            <button type="button" class="shot" data-full="img/churn-drivers.jpg"><img src="img/churn-drivers.jpg" alt="Power BI churn drivers page" loading="lazy"><span>Churn drivers</span></button>
+            <button type="button" class="shot" data-full="img/churn-risk.jpg"><img src="img/churn-risk.jpg" alt="Power BI risk segmentation page" loading="lazy"><span>Risk segmentation</span></button>
+          </div>
+        </div>
+        <div class="foot-row">
+          <div class="stack"><span class="label">Stack</span><div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Matplotlib</span><span class="chip">Seaborn</span><span class="chip">SQL</span><span class="chip">MySQL</span><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Git</span></div></div>
+          <details class="talk"><summary>Interview talking points</summary>
+            <ul>
+              <li>How I built the 0–6 risk score and why I validated it against real churn.</li>
+              <li>Why contract type is the strongest churn signal, and what offer I would test first.</li>
+              <li>How I would measure whether a retention campaign actually worked.</li>
+            </ul></details>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="certs" data-stop="Credentials">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="label">Credentials</span><h2>Education and certifications</h2></div>
+      </div>
+      <div class="duo">
+        <div class="certs">
+          <div class="cert"><span class="label">Intellipaat</span><strong>Microsoft Excel</strong></div>
+          <div class="cert"><span class="label">Oracle</span><strong>Database for Developers: Foundations</strong></div>
+          <div class="cert"><span class="label">Simplilearn</span><strong>Power BI for Beginners</strong></div>
+          <div class="cert"><span class="label">freeCodeCamp</span><strong>Data Analysis with Python</strong></div>
+        </div>
+        <div class="edu">
+          <span class="label">Education · 2022 – 2026</span>
+          <div><h3>B.E. Computer Science and Engineering</h3><p>SRM Valliammai Engineering College, Chennai</p></div>
+          <div class="gpa"><strong>7.50</strong><span>CGPA</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact" data-stop="Contact">
+    <div class="wrap">
+      <div class="contact-card">
+        <div>
+          <h2>Ready to start on day one.</h2>
+          <p>Looking for a Data Analyst or Business Analyst role in Chennai, Bengaluru, Hyderabad or anywhere in India. No notice period.</p>
+          <p><a class="btn" href="Sanjeevkumar_A_Resume.pdf" target="_blank" rel="noopener">Download resume (PDF) ↗</a></p>
+        </div>
+        <div class="c-list" id="contactList"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Sanjeevkumar A</span><span><a href="https://github.com/Sanjeevkumar-eng" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/sanjeevkumar-arumugamr/" target="_blank" rel="noopener">LinkedIn</a> · <a href="Sanjeevkumar_A_Resume.pdf" target="_blank" rel="noopener">Resume</a></span></div></footer>
+
+<div class="lightbox" id="lightbox" hidden><img id="lbImg" alt=""><button type="button" id="lbClose" aria-label="Close image">✕</button></div>
+
+<div class="hud" id="hud" hidden>
+  <button type="button" id="prevBtn" aria-label="Previous section">←</button>
+  <span class="count" id="hudCount">1/8</span>
+  <span class="where" id="hudWhere">Introduction</span>
+  <span class="keys">← → keys</span>
+  <button type="button" id="nextBtn" aria-label="Next section">→</button>
+  <button type="button" class="x" id="exitBtn" aria-label="Exit interview mode">✕</button>
+</div>
+
+<script>
+// ---- Contact details: edit these ----
+const CONTACT = [
+  { label: "Email",    value: "sanjeevkumararumugamr@gmail.com", href: "" },
+  { label: "Phone",    value: "+91 89253 55296", href: "" },
+  { label: "LinkedIn", value: "linkedin.com/in/sanjeevkumar-arumugamr", href: "https://www.linkedin.com/in/sanjeevkumar-arumugamr/" },
+  { label: "GitHub",   value: "github.com/Sanjeevkumar-eng", href: "https://github.com/Sanjeevkumar-eng" }
+];
+
+const list = document.getElementById("contactList");
+CONTACT.forEach(c => {
+  const row = document.createElement("div");
+  row.className = "c-row";
+  const lab = document.createElement("span"); lab.className = "label"; lab.textContent = c.label;
+  let val;
+  if (c.href) { val = document.createElement("a"); val.href = c.href; val.target = "_blank"; val.rel = "noopener"; }
+  else { val = document.createElement("span"); }
+  val.className = "v"; val.textContent = c.value;
+  const btn = document.createElement("button"); btn.type = "button"; btn.className = "copy"; btn.textContent = "Copy";
+  btn.addEventListener("click", () => {
+    const done = () => { btn.textContent = "Copied"; setTimeout(() => btn.textContent = "Copy", 1400); };
+    const fallback = () => { const r = document.createRange(); r.selectNodeContents(val); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "Selected"; setTimeout(() => btn.textContent = "Copy", 1400); };
+    try { navigator.clipboard.writeText(c.value).then(done, fallback); } catch (e) { fallback(); }
+  });
+  row.append(lab, val, btn); list.append(row);
+});
+
+// ---- Tabs ----
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+function selectTab(i, focus) {
+  tabs.forEach((t, j) => {
+    const on = i === j;
+    t.setAttribute("aria-selected", on);
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById("case-" + j).hidden = !on;
+  });
+  if (focus) tabs[i].focus();
+  if (document.body.classList.contains("interview")) openTalk();
+}
+tabs.forEach((t, i) => {
+  t.addEventListener("click", () => selectTab(i));
+  t.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.stopPropagation(); e.preventDefault();
+      selectTab((i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length, true);
+    }
+  });
+});
+function openTalk() { document.querySelectorAll(".case:not([hidden]) details.talk").forEach(d => d.open = true); }
+
+// ---- Lightbox ----
+const lb = document.getElementById("lightbox"), lbImg = document.getElementById("lbImg");
+let lastShot = null;
+document.querySelectorAll(".shot").forEach(b => b.addEventListener("click", () => {
+  lastShot = b; lbImg.src = b.dataset.full; lbImg.alt = b.querySelector("img").alt; lb.hidden = false; document.getElementById("lbClose").focus();
+}));
+function closeLb() { lb.hidden = true; if (lastShot) lastShot.focus(); }
+lb.addEventListener("click", closeLb);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !lb.hidden) { e.stopImmediatePropagation(); closeLb(); } }, true);
+
+// ---- Theme toggle ----
+document.getElementById("themeBtn").addEventListener("click", () => {
+  const root = document.documentElement;
+  const cur = root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  root.dataset.theme = cur === "dark" ? "light" : "dark";
+  try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+});
+try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+
+// ---- Interview mode ----
+const STOPS = [
+  { el: "top", name: "Introduction" },
+  { el: "toolkit", name: "Toolkit" },
+  { el: "journey", name: "Experience" },
+  { el: "work", name: "Fraud Detection", tab: 0 },
+  { el: "work", name: "AI Sales Dashboard", tab: 1 },
+  { el: "work", name: "Churn & Retention", tab: 2 },
+  { el: "certs", name: "Credentials" },
+  { el: "contact", name: "Contact" }
+];
+let idx = 0;
+const hud = document.getElementById("hud"), btnI = document.getElementById("interviewBtn");
+function go(i) {
+  idx = Math.max(0, Math.min(STOPS.length - 1, i));
+  const s = STOPS[idx];
+  if (s.tab !== undefined) selectTab(s.tab);
+  const target = document.getElementById(s.el);
+  target.scrollIntoView({ block: "start" });
+  const box = s.tab !== undefined ? document.getElementById("case-" + s.tab) : null;
+  if (box) { box.classList.remove("focus-ring"); void box.offsetWidth; box.classList.add("focus-ring"); }
+  document.getElementById("hudCount").textContent = (idx + 1) + "/" + STOPS.length;
+  document.getElementById("hudWhere").textContent = s.name;
+}
+function setInterview(on) {
+  document.body.classList.toggle("interview", on);
+  hud.hidden = !on;
+  btnI.setAttribute("aria-pressed", on);
+  if (on) { openTalk(); go(0); }
+}
+btnI.addEventListener("click", () => setInterview(!document.body.classList.contains("interview")));
+document.getElementById("heroInterview").addEventListener("click", () => setInterview(true));
+document.getElementById("exitBtn").addEventListener("click", () => setInterview(false));
+document.getElementById("prevBtn").addEventListener("click", () => go(idx - 1));
+document.getElementById("nextBtn").addEventListener("click", () => go(idx + 1));
+document.addEventListener("keydown", e => {
+  if (!document.body.classList.contains("interview")) return;
+  if (["INPUT", "TEXTAREA"].includes(e.target.tagName)) return;
+  if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); go(idx + 1); }
+  else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(idx - 1); }
+  else if (e.key === "Escape") setInterview(false);
+});
+</script>
+
+</body>
+</html>
